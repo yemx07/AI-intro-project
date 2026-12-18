@@ -292,13 +292,17 @@ def main() -> None:
     # ---- automatic transitions ------------------------------------------
     if match is not None and not match.finished:
         if phase is RoundPhase.RESOLVED:
-            elapsed = now - (flow.resolved_at or now)
-            if st.session_state.awaiting and elapsed > SHOOT_S:
-                # the shoot window closed without a confident gesture
+            # 计时基准：手动锁定时用 resolved_at；出拳窗口自然结束时用
+            # countdown+shoot 的结束时刻，否则 elapsed 恒为 0，回合会卡死。
+            base = (flow.resolved_at if flow.resolved_at is not None
+                    else flow.started_at + flow.countdown_s + flow.shoot_s)
+            elapsed = now - base
+            if st.session_state.awaiting and elapsed > 0.4:
+                # 出拳窗口结束仍没锁定：本回合作废重来，不消耗赛点
                 st.session_state.awaiting = False
-                st.session_state.notice = "没有看清手势，这一回合重新开始"
+                st.session_state.notice = ("没有看清手势，本回合重来："
+                                           "把手掌放到画面中间并保持约 1 秒")
                 flow.resolve(now)
-                phase = RoundPhase.RESOLVED
             elif (not st.session_state.awaiting and cfg["auto_next"]
                     and elapsed > RESULT_HOLD_S):
                 if cfg["source"] == "演示图片集" and st.session_state.deck:
@@ -389,9 +393,14 @@ def main() -> None:
             st.balloons()
 
     # ---- keep the loop alive for realtime video --------------------------
+    # 回合进行中要持续刷新；本回合结束后若开了自动续局，也要继续刷新，
+    # 否则页面静止，下一回合永远不会开始。
     busy = (match is not None and not match.finished
             and phase in (RoundPhase.COUNTDOWN, RoundPhase.SHOOT))
-    if frame is not None and (busy or cfg["live_preview"]):
+    waiting_next = (match is not None and not match.finished
+                    and phase is RoundPhase.RESOLVED
+                    and (st.session_state.awaiting or cfg["auto_next"]))
+    if frame is not None and (busy or waiting_next or cfg["live_preview"]):
         time.sleep(0.03)
         st.rerun()
 
@@ -425,7 +434,8 @@ def render_panel(match: Optional[Match], phase: RoundPhase, prediction,
             st.rerun()
     else:
         if cols[0].button("开始本回合", width="stretch",
-                          disabled=phase is not RoundPhase.IDLE):
+                          disabled=phase not in (RoundPhase.IDLE,
+                                                 RoundPhase.RESOLVED)):
             if cfg["source"] == "演示图片集" and st.session_state.deck:
                 st.session_state.deck.draw(
                     None if cfg["gesture"] == "随机" else cfg["gesture"])
