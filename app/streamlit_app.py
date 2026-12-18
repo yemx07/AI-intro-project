@@ -24,6 +24,21 @@ import cv2
 import numpy as np
 import streamlit as st
 
+# 这个文件必须由 `streamlit run` 启动。直接 `python app/streamlit_app.py` 只会
+# 刷一屏 "missing ScriptRunContext" 警告然后退出，所以这里提前给出明确提示。
+if not st.runtime.exists():  # pragma: no cover - 仅在误用时触发
+    print(
+        "这是 Streamlit 应用，不能直接用 python 运行。请在仓库根目录执行：\n"
+        "\n"
+        "    streamlit run app/streamlit_app.py\n"
+        "    python -m streamlit run app/streamlit_app.py        # 同上，等价写法\n"
+        "\n"
+        "Windows 也可以直接双击/运行 start.bat：\n"
+        '    .\\start.bat "C:\\Users\\你\\anaconda3\\envs\\AI-intro\\python.exe"\n',
+        file=sys.stderr,
+    )
+    raise SystemExit(2)
+
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
