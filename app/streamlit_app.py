@@ -132,7 +132,13 @@ def init_state() -> None:
 
 
 def get_predictor(checkpoint: Path) -> Predictor:
-    key = str(checkpoint.resolve())
+    # 把修改时间也放进 key：换了权重文件（或重新训练覆盖同名文件）后，
+    # 刷新页面就会自动重新加载，不需要手动点「重新加载模型」。
+    try:
+        stamp = checkpoint.stat().st_mtime
+    except OSError:
+        stamp = 0.0
+    key = (str(checkpoint.resolve()), stamp)
     if st.session_state.predictor_key != key or st.session_state.predictor is None:
         with st.spinner("加载模型…"):
             st.session_state.predictor = Predictor(checkpoint)
