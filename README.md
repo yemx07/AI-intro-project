@@ -80,6 +80,7 @@
 
 ```
 AI-intro-project/
+├── start.bat                   # Windows 一键启动（自动找解释器并检查依赖）
 ├── app/
 │   └── streamlit_app.py        # 前端界面（对局主循环）
 ├── rps/                        # 后端包（与界面解耦，可被 CLI/测试复用）
@@ -131,6 +132,10 @@ AI-intro-project/
 
 > 下面给出 Windows PowerShell 命令；Linux/macOS 只需把激活虚拟环境的命令换成
 > `source .venv/bin/activate`。
+>
+> **先确认 `python` 是真 Python**：在终端执行 `python -V`，若弹出微软商店或没有输出，
+> 说明 PATH 上只有 Store 占位程序，请改用 Anaconda 的解释器全路径，例如
+> `C:\Users\<你>\anaconda3\envs\AI-intro\python.exe`，或先安装 python.org 的 Python 3.10+。
 
 ```powershell
 # 1) 进入仓库
@@ -157,6 +162,8 @@ python scripts/doctor.py
 
 全部显示 `[ OK ]` 再继续；出现 `[FAIL]` 时会给出对应修复命令。
 
+> 用 Anaconda 的同学也可以不激活环境，直接给 `start.bat` 传解释器路径（见 7.3）。
+
 ## 7. 运行
 
 ### 7.1 下载并准备数据（首次运行，约 220 MB）
@@ -180,9 +187,31 @@ python scripts/train_all.py --quick --force
 
 ### 7.3 启动界面（主要运行方式）
 
+**Windows 一键启动（推荐）**：双击仓库根目录的 `start.bat`，或：
+
+```powershell
+.\start.bat
+# 用指定解释器（例如 Anaconda 环境，无需 conda activate）
+.\start.bat "C:\Users\你\anaconda3\envs\AI-intro\python.exe"
+# 换端口
+$env:RPS_PORT=8600; .\start.bat
+```
+
+脚本会自动找 `.venv` 或 PATH 上的 python，检查 `streamlit/cv2/torch` 是否装好，
+缺依赖时直接给出修复命令。
+
+**手动启动**（脚本失败时用）：
+
 ```powershell
 streamlit run app/streamlit_app.py
+# 若 streamlit 不在 PATH：
+python -m streamlit run app/streamlit_app.py
+# 用 Anaconda 环境的解释器（不需要 conda activate）：
+& "C:\Users\你\anaconda3\envs\AI-intro\python.exe" -m streamlit run app/streamlit_app.py
 ```
+
+> ⚠️ 不要用 `python app/streamlit_app.py` —— Streamlit 应用必须用 `streamlit run` 启动，
+> 直接 `python` 执行会缺少运行上下文。
 
 浏览器会自动打开 `http://localhost:8501`。若没有自动打开，手动访问该地址。
 
@@ -363,6 +392,26 @@ streamlit run app/streamlit_app.py        # ✅ 正确
 python -m streamlit run app/streamlit_app.py   # ✅ 等价写法
 python app/streamlit_app.py               # ❌ 直接用 python 跑会缺少运行上下文
 ```
+
+**Q0.1 `conda : 无法将“conda”项识别为 cmdlet…`**
+PowerShell 没有初始化 conda（Anaconda 没加进 PATH）。三种解法任选：
+
+```powershell
+# ① 一次性在当前窗口启用（Anaconda 默认装在家目录）
+& "$env:USERPROFILE\anaconda3\shell\condabin\conda-hook.ps1"
+conda activate AI-intro
+
+# ② 永久初始化（之后重开终端生效）
+& "$env:USERPROFILE\anaconda3\Scripts\conda.exe" init powershell
+
+# ③ 完全不激活，直接用环境里的解释器
+& "$env:USERPROFILE\anaconda3\envs\AI-intro\python.exe" -m streamlit run app/streamlit_app.py
+.\start.bat "$env:USERPROFILE\anaconda3\envs\AI-intro\python.exe"
+```
+
+**Q0.2 `python` 打开了微软商店 / 提示找不到 python**
+PATH 上的只是微软商店占位程序。安装 python.org 的 Python 3.10+ 并勾选 “Add to PATH”，
+或直接使用 Anaconda 解释器全路径（见 Q0.1 ③）。
 
 **Q1. 界面提示「未找到权重」**
 先训练：`python scripts/train_all.py --quick --force`（约 3 分钟），
