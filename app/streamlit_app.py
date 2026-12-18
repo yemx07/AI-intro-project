@@ -199,8 +199,8 @@ def sidebar() -> dict:
 
     mode_label = st.sidebar.radio(
         "预处理方式", ["智能抠手", "中心裁剪"],
-        help="智能抠手会用肤色分割把手裁出来放到白底上，更接近训练集；"
-             "中心裁剪不适合场景时更稳。")
+        help="智能抠手会用肤色分割把手裁出来；背景杂乱时自动把手以外的像素"
+             "刷白（向训练集的白底风格靠拢）。中心裁剪不做抠手，画面干净时更稳。")
     mode = "skin" if mode_label == "智能抠手" else "center"
 
     st.sidebar.divider()
@@ -470,7 +470,10 @@ def render_panel(match: Optional[Match], phase: RoundPhase, prediction,
 
     if prediction is not None:
         st.markdown("#### 识别结果")
-        st.caption(f"预处理：{'智能抠手' if prediction.used_mode == 'skin' else '中心裁剪'}"
+        mode_zh = {"skin": "智能抠手", "skin_white": "智能抠手 + 白底化",
+                   "center": "中心裁剪"}.get(prediction.used_mode,
+                                             prediction.used_mode)
+        st.caption(f"预处理：{mode_zh}"
                    f" · 置信度 {prediction.confidence:.1%}"
                    f" · {prediction.latency_ms:.0f} ms")
         for index, name in enumerate(CLASSES):

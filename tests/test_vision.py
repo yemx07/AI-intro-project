@@ -14,8 +14,9 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from rps.config import IMG_SIZE  # noqa: E402
-from rps.vision import (GestureSmoother, crop_hand, preprocess_frame,  # noqa: E402
-                        rgb_to_tensor)
+from rps.vision import (WHITEN_THRESHOLD, GestureSmoother,  # noqa: E402
+                        background_ratio, crop_hand, preprocess_frame,
+                        rgb_to_tensor, whiten_background)
 
 SKIN_BGR = (150, 180, 230)      # roughly RGB(230, 180, 150)
 
@@ -38,7 +39,8 @@ class PreprocessTest(unittest.TestCase):
 
     def test_skin_mode_finds_the_hand(self) -> None:
         rgb, used, bbox = preprocess_frame(frame_with_blob(), mode="skin")
-        self.assertEqual(used, "skin")
+        # 深灰背景会被判为“杂乱”，因此自动加一层白底化
+        self.assertIn(used, {"skin", "skin_white"})
         self.assertIsNotNone(bbox)
         x, y, w, h = bbox
         self.assertAlmostEqual(x, 240, delta=12)
@@ -46,6 +48,27 @@ class PreprocessTest(unittest.TestCase):
         self.assertGreater(w, 100)
         self.assertGreater(h, 140)
         self.assertEqual(rgb.shape, (IMG_SIZE, IMG_SIZE, 3))
+
+    def test_white_background_stays_untouched(self) -> None:
+        frame = np.full((480, 640, 3), 255, np.uint8)
+        cv2.rectangle(frame, (240, 140), (400, 340), SKIN_BGR, -1)
+        _, used, _ = preprocess_frame(frame, mode="skin")
+        self.assertEqual(used, "skin", "白底图片不应触发白底化")
+
+    def test_background_ratio_discriminates_clutter(self) -> None:
+        clean = np.full((300, 300, 3), 255, np.uint8)
+        cv2.rectangle(clean, (80, 80), (220, 220), SKIN_BGR, -1)
+        clutter = np.full((300, 300, 3), 60, np.uint8)
+        cv2.rectangle(clutter, (80, 80), (220, 220), SKIN_BGR, -1)
+        self.assertLess(background_ratio(clean), WHITEN_THRESHOLD)
+        self.assertGreater(background_ratio(clutter), WHITEN_THRESHOLD)
+
+    def test_whiten_background_removes_clutter(self) -> None:
+        clutter = np.full((120, 120, 3), 40, np.uint8)
+        cv2.rectangle(clutter, (30, 30), (90, 90), SKIN_BGR, -1)
+        whitened = whiten_background(clutter)
+        self.assertEqual(background_ratio(whitened), 0.0)
+        self.assertGreater(float(whitened.mean()), float(clutter.mean()))
 
     def test_skin_mode_falls_back_without_skin(self) -> None:
         plain = np.full((480, 640, 3), 30, np.uint8)

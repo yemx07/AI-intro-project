@@ -1,0 +1,29 @@
+{
+  "checkpoint": "models/best_model.pt",
+  "base": "models/rps_deep.pt",
+  "method": "background augmentation (paste hand onto synthetic backgrounds, p=0.5)",
+  "epochs": 4,
+  "lr": 0.0002,
+  "batch_size": 32,
+  "seed": 0,
+  "best_epoch": 2,
+  "train_seconds": 185,
+  "eval_protocol": "界面管线（肤色裁手 → 96×96）；clutter 为把测试图手势贴到合成背景",
+  "baseline_clean_acc": 0.847,
+  "baseline_clutter_acc": 0.465,
+  "clean_acc": 0.901,
+  "clutter_acc": 0.782,
+  "standard_test_acc_before": 0.868,
+  "standard_test_acc_after": 0.909,
+  "whitening_ablation": {
+    "old_model_clean": 0.833,
+    "old_model_clean_whiten": 0.788,
+    "old_model_clutter": 0.624,
+    "old_model_clutter_whiten": 0.788,
+    "robust_clean": 0.866,
+    "robust_clean_whiten": 0.772,
+    "robust_clutter": 0.793,
+    "robust_clutter_whiten": 0.772
+  },
+  "note": "微调后的权重带 bg_robust 标记，rps/vision.py 据此跳过自动白底化"
+}
