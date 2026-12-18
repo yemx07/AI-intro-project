@@ -95,6 +95,7 @@ AI-intro-project/
 │   ├── download_data.py        # 下载 RPS 数据集并生成划分文件
 │   ├── train_all.py            # 一键跑 4 组对比实验
 │   ├── play_cli.py             # 命令行对局（无浏览器也能验收）
+│   ├── doctor.py               # 一键自检：依赖 / 模型 / 摄像头 / 数据集
 │   ├── collect_webcam_data.py  # 采集自己的摄像头样本（可选）
 │   ├── finetune.py             # 在自己的样本上微调（可选，加分项）
 │   └── make_report_figures.py  # 由已有结果重新生成图表
@@ -147,6 +148,14 @@ pip install -r requirements.txt
 `requirements.txt` 已把 PyTorch 指向 CPU wheel 源；如果本机有 CUDA，可自行换成 GPU 版本
 （`pip install torch --index-url https://download.pytorch.org/whl/cu124`），
 训练脚本会自动使用 `cuda` 以外的设备参数见 `--device`。
+
+装完依赖先跑一次自检，确认解释器、依赖、权重、摄像头都正常：
+
+```powershell
+python scripts/doctor.py
+```
+
+全部显示 `[ OK ]` 再继续；出现 `[FAIL]` 时会给出对应修复命令。
 
 ## 7. 运行
 
@@ -321,6 +330,7 @@ python scripts/finetune.py --data data/webcam --epochs 8
 ## 11. 验收步骤
 
 > 助教/老师可直接按顺序执行，每步都给出**预期结果**。
+> 开始前可先跑 `python scripts/doctor.py` 自检环境（依赖 / 权重 / 摄像头），全部 `[ OK ]` 再继续。
 
 | 步骤 | 命令 / 操作 | 预期结果 |
 | --- | --- | --- |
@@ -336,6 +346,23 @@ python scripts/finetune.py --data data/webcam --epochs 8
 | 10 | 打开 <https://github.com/yemx07/AI-intro-project/issues/1> | 包含项目目标、实现范围、运行与验收方式、待办事项 |
 
 ## 12. 常见问题
+
+**Q0. 启动报 `ModuleNotFoundError: No module named 'cv2'`（或其他模块缺失）**
+说明当前解释器没装全依赖，或装到了另一个 Python 环境。先看「这个解释器」缺什么：
+
+```powershell
+python scripts/doctor.py          # 会逐项列出缺失的包
+python -m pip install -r requirements.txt   # 用同一个解释器补齐
+```
+
+注意命令里 `python` 与 `pip` 必须来自同一环境（虚拟环境先激活，conda 用
+`conda activate <环境名>`）。另外**启动方式必须是 `streamlit run`**：
+
+```powershell
+streamlit run app/streamlit_app.py        # ✅ 正确
+python -m streamlit run app/streamlit_app.py   # ✅ 等价写法
+python app/streamlit_app.py               # ❌ 直接用 python 跑会缺少运行上下文
+```
 
 **Q1. 界面提示「未找到权重」**
 先训练：`python scripts/train_all.py --quick --force`（约 3 分钟），
