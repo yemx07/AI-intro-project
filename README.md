@@ -462,7 +462,9 @@ CPU 上 4 组配置实测合计约 23 分钟（本机日志见 `logs/train.txt`�
 对方只需要一台**带摄像头的 Windows / macOS 电脑**和 **Python 3.10+**：
 
 1. 发给他仓库地址 <https://github.com/yemx07/AI-intro-project>
-   （或 Releases 页的 zip：<https://github.com/yemx07/AI-intro-project/releases>）；
+   （或直接发打包好的 zip：
+   <https://github.com/yemx07/AI-intro-project/releases/download/v1.0.0/AI-intro-project-v1.0.0.zip>，
+   22 MB，含训练好的权重，解压即用）；
 2. 解压后双击 **`setup_and_play.bat`**（macOS/Linux 用 `bash setup_and_play.sh`）。
    如果提示「没有找到 Python 3.10+」，先装一个
    [python.org 官方版](https://www.python.org/downloads/)（安装时勾选 *Add python.exe to PATH*），
