@@ -6,6 +6,9 @@
 
 ![演示](docs/demo.png)
 
+- 仓库：<https://github.com/yemx07/AI-intro-project>
+- 项目 issue（目标 / 范围 / 运行 / 验收 / 待办）：<https://github.com/yemx07/AI-intro-project/issues/1>
+
 ---
 
 ## 目录
@@ -330,7 +333,7 @@ python scripts/finetune.py --data data/webcam --epochs 8
 | 7 | 依次比出 ✋、✌️ 各打完一局 | 三类手势均能识别，整局打到赛点后显示最终比分与胜负 |
 | 8 | 点「再来一局」 | 比分归零、回合记录清空，可再次完整游玩 |
 | 9 | 查看 `results/comparison.md` 与 `results/figures/` | 4 组配置的指标表与混淆矩阵、曲线、对比图齐备 |
-| 10 | 打开仓库 issue | 包含项目目标、实现范围、运行与验收方式、待办事项 |
+| 10 | 打开 <https://github.com/yemx07/AI-intro-project/issues/1> | 包含项目目标、实现范围、运行与验收方式、待办事项 |
 
 ## 12. 常见问题
 
