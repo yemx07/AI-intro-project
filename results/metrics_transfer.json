@@ -1,0 +1,92 @@
+{
+  "accuracy": 0.8360215053763441,
+  "macro_precision": 0.8799863037151173,
+  "macro_recall": 0.836021505376344,
+  "macro_f1": 0.8221556857415271,
+  "weighted_f1": 0.8221556857415271,
+  "per_class": {
+    "rock": {
+      "precision": 0.7005649717514124,
+      "recall": 1.0,
+      "f1": 0.8239202657807309,
+      "support": 124
+    },
+    "paper": {
+      "precision": 1.0,
+      "recall": 0.5080645161290323,
+      "f1": 0.6737967914438503,
+      "support": 124
+    },
+    "scissors": {
+      "precision": 0.9393939393939394,
+      "recall": 1.0,
+      "f1": 0.96875,
+      "support": 124
+    }
+  },
+  "confusion_matrix": [
+    [
+      124,
+      0,
+      0
+    ],
+    [
+      53,
+      63,
+      8
+    ],
+    [
+      0,
+      0,
+      124
+    ]
+  ],
+  "classes": [
+    "rock",
+    "paper",
+    "scissors"
+  ],
+  "n_samples": 372,
+  "latency": {
+    "mean_ms": 3.941511666683558,
+    "p50_ms": 3.890200000569166,
+    "p95_ms": 4.324314999848866,
+    "fps": 253.7097653300653,
+    "runs": 60
+  },
+  "params": 1520931,
+  "train_seconds": 124.1,
+  "epochs_run": 7,
+  "best_val_f1": 1.0,
+  "best_epoch": 2,
+  "config": {
+    "name": "transfer",
+    "arch": "mobilenet_v3_small",
+    "epochs": 15,
+    "lr": 0.0003,
+    "batch_size": 32,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.05,
+    "augment": true,
+    "strong_aug": false,
+    "pretrained": true,
+    "dropout": 0.2,
+    "patience": 5,
+    "img_size": 96,
+    "num_workers": 0,
+    "seed": 42,
+    "note": "MobileNetV3-Small fine-tuned from ImageNet weights",
+    "extra": {}
+  },
+  "data": {
+    "train": 2268,
+    "val": 252,
+    "test": 372,
+    "train_distribution": {
+      "paper": 756,
+      "rock": 756,
+      "scissors": 756
+    },
+    "split_strategy": "official split + validation carve-out"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "accuracy": 0.8575268817204301,
+  "macro_precision": 0.8877599524658347,
+  "macro_recall": 0.8575268817204301,
+  "macro_f1": 0.8467275899801852,
+  "weighted_f1": 0.8467275899801852,
+  "per_class": {
+    "rock": {
+      "precision": 0.7515151515151515,
+      "recall": 1.0,
+      "f1": 0.8581314878892734,
+      "support": 124
+    },
+    "paper": {
+      "precision": 1.0,
+      "recall": 0.5725806451612904,
+      "f1": 0.7282051282051282,
+      "support": 124
+    },
+    "scissors": {
+      "precision": 0.9117647058823529,
+      "recall": 1.0,
+      "f1": 0.9538461538461539,
+      "support": 124
+    }
+  },
+  "confusion_matrix": [
+    [
+      124,
+      0,
+      0
+    ],
+    [
+      41,
+      71,
+      12
+    ],
+    [
+      0,
+      0,
+      124
+    ]
+  ],
+  "classes": [
+    "rock",
+    "paper",
+    "scissors"
+  ],
+  "n_samples": 372,
+  "latency": {
+    "mean_ms": 5.737153333332874,
+    "p50_ms": 5.969650000224647,
+    "p95_ms": 6.76450999944791,
+    "fps": 174.3024705632317,
+    "runs": 60
+  },
+  "params": 287843,
+  "train_seconds": 434.1,
+  "epochs_run": 15,
+  "best_val_f1": 1.0,
+  "best_epoch": 10,
+  "config": {
+    "name": "aug",
+    "arch": "smallcnn",
+    "epochs": 20,
+    "lr": 0.001,
+    "batch_size": 64,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.05,
+    "augment": true,
+    "strong_aug": false,
+    "pretrained": false,
+    "dropout": 0.2,
+    "patience": 5,
+    "img_size": 96,
+    "num_workers": 0,
+    "seed": 42,
+    "note": "SmallCNN + geometric/colour augmentation",
+    "extra": {}
+  },
+  "data": {
+    "train": 2268,
+    "val": 252,
+    "test": 372,
+    "train_distribution": {
+      "paper": 756,
+      "rock": 756,
+      "scissors": 756
+    },
+    "split_strategy": "official split + validation carve-out"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "accuracy": 0.7311827956989247,
+  "macro_precision": 0.7337009189640767,
+  "macro_recall": 0.7311827956989246,
+  "macro_f1": 0.7122813790636475,
+  "weighted_f1": 0.7122813790636474,
+  "per_class": {
+    "rock": {
+      "precision": 0.8266666666666667,
+      "recall": 1.0,
+      "f1": 0.9051094890510949,
+      "support": 124
+    },
+    "paper": {
+      "precision": 0.7428571428571429,
+      "recall": 0.41935483870967744,
+      "f1": 0.5360824742268041,
+      "support": 124
+    },
+    "scissors": {
+      "precision": 0.631578947368421,
+      "recall": 0.7741935483870968,
+      "f1": 0.6956521739130435,
+      "support": 124
+    }
+  },
+  "confusion_matrix": [
+    [
+      124,
+      0,
+      0
+    ],
+    [
+      16,
+      52,
+      56
+    ],
+    [
+      10,
+      18,
+      96
+    ]
+  ],
+  "classes": [
+    "rock",
+    "paper",
+    "scissors"
+  ],
+  "n_samples": 372,
+  "latency": {
+    "mean_ms": 3.457451666599809,
+    "p50_ms": 3.0159999996612896,
+    "p95_ms": 4.022724999413185,
+    "fps": 289.2303628306216,
+    "runs": 60
+  },
+  "params": 287843,
+  "train_seconds": 321.1,
+  "epochs_run": 11,
+  "best_val_f1": 1.0,
+  "best_epoch": 6,
+  "config": {
+    "name": "baseline",
+    "arch": "smallcnn",
+    "epochs": 15,
+    "lr": 0.001,
+    "batch_size": 64,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.05,
+    "augment": false,
+    "strong_aug": false,
+    "pretrained": false,
+    "dropout": 0.2,
+    "patience": 5,
+    "img_size": 96,
+    "num_workers": 0,
+    "seed": 42,
+    "note": "SmallCNN, no augmentation — the lower bound",
+    "extra": {}
+  },
+  "data": {
+    "train": 2268,
+    "val": 252,
+    "test": 372,
+    "train_distribution": {
+      "paper": 756,
+      "rock": 756,
+      "scissors": 756
+    },
+    "split_strategy": "official split + validation carve-out"
+  }
+}

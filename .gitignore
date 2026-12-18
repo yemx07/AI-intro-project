@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 数据集（体积大，用 scripts/download_data.py 获取）
+data/raw/
+data/downloads/
+data/webcam/
+
+# 日志与临时产物
+logs/
+*.log
+results/cli_match_report.json
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Streamlit 本地配置
+.streamlit/
+
+# 课程说明文档（本地保留，不进仓库）
+人工智能导论大作业_自主选题说明.pdf

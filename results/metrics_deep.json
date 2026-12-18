@@ -1,0 +1,92 @@
+{
+  "accuracy": 0.8682795698924731,
+  "macro_precision": 0.8987870413020115,
+  "macro_recall": 0.8682795698924731,
+  "macro_f1": 0.860793491317652,
+  "weighted_f1": 0.8607934913176519,
+  "per_class": {
+    "rock": {
+      "precision": 0.7425149700598802,
+      "recall": 1.0,
+      "f1": 0.852233676975945,
+      "support": 124
+    },
+    "paper": {
+      "precision": 1.0,
+      "recall": 0.6048387096774194,
+      "f1": 0.7537688442211056,
+      "support": 124
+    },
+    "scissors": {
+      "precision": 0.9538461538461539,
+      "recall": 1.0,
+      "f1": 0.9763779527559056,
+      "support": 124
+    }
+  },
+  "confusion_matrix": [
+    [
+      124,
+      0,
+      0
+    ],
+    [
+      43,
+      75,
+      6
+    ],
+    [
+      0,
+      0,
+      124
+    ]
+  ],
+  "classes": [
+    "rock",
+    "paper",
+    "scissors"
+  ],
+  "n_samples": 372,
+  "latency": {
+    "mean_ms": 5.606774999887421,
+    "p50_ms": 5.470799999784504,
+    "p95_ms": 6.914454998786823,
+    "fps": 178.35565008763135,
+    "runs": 60
+  },
+  "params": 2014819,
+  "train_seconds": 510.2,
+  "epochs_run": 12,
+  "best_val_f1": 1.0,
+  "best_epoch": 7,
+  "config": {
+    "name": "deep",
+    "arch": "deepcnn",
+    "epochs": 20,
+    "lr": 0.001,
+    "batch_size": 64,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.05,
+    "augment": true,
+    "strong_aug": false,
+    "pretrained": false,
+    "dropout": 0.2,
+    "patience": 5,
+    "img_size": 96,
+    "num_workers": 0,
+    "seed": 42,
+    "note": "DeepCNN (11 conv) + augmentation — tests extra depth",
+    "extra": {}
+  },
+  "data": {
+    "train": 2268,
+    "val": 252,
+    "test": 372,
+    "train_distribution": {
+      "paper": 756,
+      "rock": 756,
+      "scissors": 756
+    },
+    "split_strategy": "official split + validation carve-out"
+  }
+}

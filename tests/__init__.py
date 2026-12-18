@@ -1,0 +1,1 @@
+"""Unit tests for the rps package (``python -m unittest discover -s tests``)."""

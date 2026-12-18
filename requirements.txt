@@ -1,0 +1,16 @@
+# 依赖清单（Python 3.10+，Windows / Linux / macOS 通用，CPU 即可运行）
+#
+# PyTorch 使用 CPU 专用 wheel 源，避免拉取数百 MB 的 CUDA 依赖。
+# 若本机有 NVIDIA 显卡并希望用 GPU，可改为：
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.16.0
+torchvision==0.29.2
+opencv-python==5.1.0.95
+numpy==2.3.5
+Pillow==12.3.0
+scikit-learn==1.10.0
+matplotlib==3.11.2
+streamlit==1.68.0
+pandas==3.0.1
