@@ -4,6 +4,7 @@
 *.ps1 text eol=crlf
 
 # 文本文件统一 LF
+*.sh  text eol=lf
 *.py text eol=lf
 *.md  text eol=lf
 *.json text eol=lf

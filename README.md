@@ -25,8 +25,9 @@
 10. [设计说明](#10-设计说明)
 11. [验收步骤](#11-验收步骤)
 12. [常见问题](#12-常见问题)
-13. [大模型使用声明](#13-大模型使用声明)
-14. [许可与致谢](#14-许可与致谢)
+13. [分享给别人玩](#13-分享给别人玩)
+14. [大模型使用声明](#14-大模型使用声明)
+15. [许可与致谢](#15-许可与致谢)
 
 ---
 
@@ -80,6 +81,8 @@
 
 ```
 AI-intro-project/
+├── setup_and_play.bat          # Windows 一键安装 + 启动（给没有环境的人）
+├── setup_and_play.sh           # macOS / Linux 同上
 ├── start.bat                   # Windows 一键启动（自动找解释器并检查依赖）
 ├── app/
 │   └── streamlit_app.py        # 前端界面（对局主循环）
@@ -197,8 +200,15 @@ python scripts/train_all.py --quick --force
 $env:RPS_PORT=8600; .\start.bat
 ```
 
-脚本会自动找 `.venv` 或 PATH 上的 python，检查 `streamlit/cv2/torch` 是否装好，
-缺依赖时直接给出修复命令。
+脚本按下面顺序找解释器，并**逐个试装依赖**（`streamlit + cv2 + torch` 都能导入才用），
+所以空的 `.venv` 或 PATH 上的微软商店占位 `python` 会被自动跳过：
+
+```text
+参数 → RPS_PYTHON → .venv\Scripts\python.exe → python → py →
+%USERPROFILE%\anaconda3\envs\*\python.exe   （常见于 conda 环境，无需 conda activate）
+```
+
+找到后打印解释器与地址再启动；缺依赖时给出 `pip install -r requirements.txt` 修复命令。
 
 **手动启动**（脚本失败时用）：
 
@@ -445,14 +455,60 @@ PATH 上的只是微软商店占位程序。安装 python.org 的 Python 3.10+ �
 CPU 上 4 组配置实测合计约 23 分钟（本机日志见 `logs/train.txt`）；
 `--quick` 模式 3 个 epoch 约 3 分钟，足够验收。
 
-## 13. 大模型使用声明
+## 13. 分享给别人玩
+
+### 13.1 最省事：发仓库链接 + 一键脚本
+
+对方只需要一台**带摄像头的 Windows / macOS 电脑**和 **Python 3.10+**：
+
+1. 发给他仓库地址 <https://github.com/yemx07/AI-intro-project>
+   （或 Releases 页的 zip：<https://github.com/yemx07/AI-intro-project/releases>）；
+2. 解压后双击 **`setup_and_play.bat`**（macOS/Linux 用 `bash setup_and_play.sh`）。
+   如果提示「没有找到 Python 3.10+」，先装一个
+   [python.org 官方版](https://www.python.org/downloads/)（安装时勾选 *Add python.exe to PATH*），
+   再双击即可。
+
+脚本会自动：创建 `.venv` 虚拟环境 → 安装依赖（约 1.5 GB，首次 5–10 分钟）→
+下载数据集（约 220 MB）→ 运行 `scripts/doctor.py` 自检 → 启动并打印
+`http://localhost:8501`。下次再玩直接双击 `start.bat` 即可，几秒启动。
+
+### 13.2 对方已经有 Python 环境
+
+让他自己建环境并安装（见第 6、7 节），或用 Anaconda 全路径：
+
+```powershell
+.\start.bat "C:\Users\他的用户名\anaconda3\envs\AI-intro\python.exe"
+```
+
+### 13.3 为什么不能直接甩一个网页链接？
+
+因为**摄像头在对方电脑上，而识别跑在服务端**。本项目用 OpenCV 读的是
+「运行 Streamlit 的那台机器」的摄像头：
+
+- 部署到 Streamlit Cloud / 服务器 → 程序看到的是服务器摄像头（通常没有），
+  访客最多用「演示图片集」模式跑完整对局，比不了手势；
+- 局域网把地址发给同屋的人 → 对方看到的是**你这台电脑**的摄像头画面，
+  等于你在替他出拳。
+
+所以「对方用自己的摄像头玩」这件事，正确做法是**把程序装到对方电脑上本地跑**
+（13.1 / 13.2）。要把摄像头搬到浏览器里、做成真正可分享的网页，需要改成
+WebRTC 方案（`streamlit-webrtc` + `aiortc`，浏览器 getUserMedia 采集后回传服务端），
+属于本项目的扩展方向，未包含在本次作业范围内。
+
+### 13.4 只想让对方「看看效果」
+
+- 腾讯会议 / 飞书 / Zoom **共享屏幕**，你本机玩给他看；
+- 录一段 30 秒视频或 GIF 发过去（仓库里的 `docs/demo.png` 就是演示图）；
+- 让对方本地跑，体验最完整：识别 → 出拳 → 判定 → 比分 → 回合记录。
+
+## 14. 大模型使用声明
 
 - 项目代码、实验脚本与本文档在 AI 编程助手（大模型）辅助下完成；
   所有指标均由本仓库脚本实际运行产生，图表可复现（`scripts/make_report_figures.py`）。
 - 数据集为公开数据，未使用任何在线推理 API，程序可完全离线运行。
 - 若课程要求单独撰写「大模型使用说明」文档，可把本节内容作为基础扩写。
 
-## 14. 许可与致谢
+## 15. 许可与致谢
 
 - 代码：MIT License。
 - 数据集：Rock Paper Scissors dataset (Laurence Moroney, TensorFlow)，CC BY 2.0。
