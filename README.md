@@ -1,1 +1,1 @@
-# AI-intro-projiect
+# AI-intro-project
