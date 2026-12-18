@@ -413,6 +413,12 @@ conda activate AI-intro
 PATH 上的只是微软商店占位程序。安装 python.org 的 Python 3.10+ 并勾选 “Add to PATH”，
 或直接使用 Anaconda 解释器全路径（见 Q0.1 ③）。
 
+**Q0.3 终端刷屏 `missing ScriptRunContext! ... running in bare mode`**
+说明又用 `python app/streamlit_app.py` 直接执行了应用：脚本被当成普通 Python 文件跑，
+`st.*` 拿不到运行上下文，只会刷警告然后退出，浏览器不会出现页面。按 `Ctrl+C` 结束它，
+改用 `streamlit run app/streamlit_app.py` 或 `.\start.bat`。
+新版代码已加了检测，误用时会直接提示正确命令并以退出码 2 结束，不会再刷屏。
+
 **Q1. 界面提示「未找到权重」**
 先训练：`python scripts/train_all.py --quick --force`（约 3 分钟），
 或确认 `models/best_model.pt` 存在。
